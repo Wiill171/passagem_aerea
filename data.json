@@ -1,0 +1,15 @@
+{
+  "filters": {
+    "min_price": null,
+    "max_price": 500
+  },
+  "targets": [
+    {
+      "id": 1,
+      "origin": "GRU",
+      "dest": "CGH",
+      "date": "2025-12-25",
+      "target_price": 350
+    }
+  ]
+}
