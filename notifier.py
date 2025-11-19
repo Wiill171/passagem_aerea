@@ -3,9 +3,12 @@ import logging
 from typing import Dict
 
 try:
-    from dotenv import load_dotenv
+    import importlib
+    dotenv = importlib.import_module("dotenv")
+    load_dotenv = getattr(dotenv, "load_dotenv")
     load_dotenv()
 except Exception:
+    # dotenv não está disponível; prosseguir sem carregar arquivo .env
     pass
 
 LOGGER = logging.getLogger(__name__)
@@ -32,7 +35,9 @@ def _send_whatsapp_via_twilio(message: str) -> bool:
         LOGGER.debug("Credenciais Twilio/WhatsApp incompletas; pulando envio via Twilio")
         return False
     try:
-        from twilio.rest import Client
+        import importlib
+        twilio_rest = importlib.import_module("twilio.rest")
+        Client = getattr(twilio_rest, "Client")
     except Exception:
         LOGGER.exception("Biblioteca Twilio não instalada")
         return False
