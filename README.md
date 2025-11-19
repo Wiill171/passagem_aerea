@@ -25,6 +25,8 @@ Comandos:
 - `python app.py add-target ORIG DEST YYYY-MM-DD PRICE` — adiciona uma meta de preço
 - `python app.py list-targets` — lista metas
 - `python app.py search ORIG DEST YYYY-MM-DD` — busca voos com filtros atuais
+ - `python app.py search ORIG DEST YYYY-MM-DD` — busca voos com filtros atuais
+	 - Opcional: `--min` e `--max` para sobrescrever os filtros salvos apenas para esta busca
 - `python app.py monitor --interval 60` — inicia monitor que checa as metas a cada X segundos
 
 Exemplo:

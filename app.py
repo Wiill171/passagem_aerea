@@ -57,7 +57,10 @@ def cmd_list_targets(args):
 
 def cmd_search(args):
     filters = storage.get_filters()
-    flights = search_flights(args.origin, args.dest, args.date, filters.get("min_price"), filters.get("max_price"))
+    # se o usuário passou min/max na linha de comando, usar esses valores
+    effective_min = args.min if getattr(args, "min", None) is not None else filters.get("min_price")
+    effective_max = args.max if getattr(args, "max", None) is not None else filters.get("max_price")
+    flights = search_flights(args.origin, args.dest, args.date, effective_min, effective_max)
     if not flights:
         print("Nenhum voo encontrado com os filtros atuais.")
         return
@@ -114,6 +117,8 @@ def main():
     p.add_argument("origin")
     p.add_argument("dest")
     p.add_argument("date", help="YYYY-MM-DD")
+    p.add_argument("--min", type=int, help="Preço mínimo (R$) para esta busca")
+    p.add_argument("--max", type=int, help="Preço máximo (R$) para esta busca")
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("monitor")
